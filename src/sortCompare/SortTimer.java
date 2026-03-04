@@ -18,8 +18,8 @@ public class SortTimer {
 	 */
 	public static void main(String[] args){
 		ArrayList<Sorter<Integer>> sorters = new ArrayList<Sorter<Integer>>();
-		sorters.add(new SelectionSort<Integer>());
-		sorters.add(new InsertionSort<Integer>());
+		//sorters.add(new SelectionSort<Integer>());
+		//sorters.add(new InsertionSort<Integer>());
 		sorters.add(new MergeSort<Integer>());
 		sorters.add(new Quicksort<Integer>());
 		

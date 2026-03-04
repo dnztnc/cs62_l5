@@ -1,0 +1,76 @@
+The questions we asked in the write-up above: What explains the different answers obtained for small values of size? Does the data obtained from the second run look like you would expect? Which one is faster and why?
+
+Below are some different answers i got in different trials for small size:
+
+    1000 |        6.000000 |        8.000000 |        1.000000 |        1.000000
+    2000 |        2.000000 |        4.000000 |        0.000000 |        0.000000
+
+    1000 |        1.000000 |        1.000000 |        0.000000 |        0.000000
+    2000 |        2.000000 |        2.000000 |        0.000000 |        0.000000
+    
+    1000 |        8.000000 |        9.000000 |        2.000000 |        0.000000
+    2000 |        2.000000 |        4.000000 |        0.000000 |        1.000000
+
+    We see a big difference over trials, possibly because of the possibility of having arrays already close to sorted. Also, while asymptotic big-O analysis is helpful, it is only meaningful in large n, so in these small values, the constants corresponding to different situations often dominate.
+
+For each of the sorts (selection, insertion, merge, and quick) what is the runtime and why? How can you deduce this from your data? (Remember the doubling hypothesis!)
+
+Selection sort - O(n^2): for each iteration (there is n of them), we iterate through the unsorted section (takes O(n) times) and find minimum
+Inserion sort - O(n^2): for each iteration (there is n of them), we iterate through the sorted section (takes O(n) times) and find place to insert (insertion also takes O(n) time)
+Merge sort - O(n logn): we have log n merge/combine steps, and in each iteration, it takes O(n) time to iterate through every element making sure each part is sorted.
+quicksort - O(n^2): for each pivot (possibly up to n of them), we put every element based on its relative size to the pivot, which takes O(n) time
+
+Except for quicksort, these findings are consistent with our tests. Selection sort and insertion sort almost get 4x for each doubling of n, and merge sort gets 2 slighlty more than doubled.
+Quicksort is very fast, and does not show the same behavior even though it is O(n^2), because in practice, the array is mostly sorted anyway so the pivot moves don't actually require O(n) time.
+
+Notice the following one set of results:
+
+    size | class sortCompare.SelectionSort | class sortCompare.InsertionSort | class sortCompare.MergeSort | class sortCompare.Quicksort
+--------------------------------------------
+    1000 |        6.000000 |        8.000000 |        1.000000 |        1.000000
+    2000 |        2.000000 |        4.000000 |        0.000000 |        0.000000
+    4000 |        7.000000 |       10.000000 |        1.000000 |        0.000000
+    8000 |       28.000000 |       39.000000 |        1.000000 |        1.000000
+   16000 |      112.000000 |      166.000000 |        1.000000 |        1.000000
+   32000 |      422.000000 |      633.000000 |        4.000000 |        2.000000
+   64000 |     1788.000000 |     2602.000000 |       12.000000 |        4.000000
+  128000 |     6897.000000 |     8910.000000 |       25.000000 |       16.000000
+  256000 |    26395.000000 |    46931.000000 |       40.000000 |       31.000000
+  512000 |   109073.000000 |   266737.000000 |       98.000000 |       47.000000
+
+Repeat the experiment 5-10 times and notice the values. What is the range of the values you get for each sorting size (1000, 2000, 4000, ...512000)? What do these ranges tell you about the reliability of the results? Note that running selection/insertion sort at 256000-512000 might be very slow; feel free to remove them from this experiment and focus mainly on merge/quicksort
+
+Below are some tests:
+
+    size | class sortCompare.MergeSort | class sortCompare.Quicksort
+--------------------------------------------
+    1000 |        2.000000 |        0.000000
+    2000 |        0.000000 |        0.000000
+    4000 |        3.000000 |        0.000000
+    8000 |        1.000000 |        0.000000
+   16000 |        2.000000 |        1.000000
+   32000 |        7.000000 |        3.000000
+   64000 |       19.000000 |        5.000000
+  128000 |       19.000000 |       16.000000
+  256000 |       41.000000 |       31.000000
+  512000 |      102.000000 |       68.000000
+
+    size | class sortCompare.MergeSort | class sortCompare.Quicksort
+--------------------------------------------
+    1000 |        0.000000 |        0.000000
+    2000 |        1.000000 |        0.000000
+    4000 |        0.000000 |        0.000000
+    8000 |        1.000000 |        0.000000
+   16000 |        2.000000 |        1.000000
+   32000 |        4.000000 |        1.000000
+   64000 |        9.000000 |        4.000000
+  128000 |       17.000000 |        9.000000
+  256000 |       41.000000 |       32.000000
+  512000 |      101.000000 |       48.000000
+
+  We see that in small values, there is a huge range in the time required to sort, possibly because of the same reason as my answer to the first prompt.
+
+  However, for large n, we see that the range is somewhat small: for 512000 for example
+  we have quicksort getting 68.000000 and 48.000000, and merge sort getting 102.000000 and 101.000000. The proportional range is much smaller than it is for small sizes.
+
+  Also, we see that over different trials, the range of merge sort is very small, whereas quick sort depends a lot on the underlying array to sort. This is because merge sort still does the whole algorithm regardless of whether the list is sorted or not, whereas in quicksort, having an already sorted or close-to-sorted array helps.
